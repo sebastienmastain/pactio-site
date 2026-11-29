@@ -1,304 +1,169 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pactio : scripts PowerShell testés en réel pour informaticiens TPE et PME</title>
-<meta name="description" content="Bilan de santé de parc, audit Microsoft 365, migration de PC : des scripts PowerShell testés en réel, avec procédures et rapports clients en français. Bilan express gratuit.">
-<meta name="author" content="Sébastien Mastain">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pactio — Analyser. Corriger. Prouver. Le logiciel d'audit des parcs TPE et PME</title>
+<meta name="description" content="Pactio analyse en un clic le parc informatique d'une TPE ou d'une PME (Windows, Active Directory, Microsoft 365), classe les failles, et produit les rapports pour le dirigeant. En français, vos données restent sur votre PC.">
+<link rel="icon" href="img/logo.svg">
+
 <link rel="canonical" href="https://www.pactio-it.fr/">
-<meta property="og:site_name" content="Pactio"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Pactio : scripts PowerShell testés en réel pour informaticiens TPE et PME"><meta property="og:description" content="Bilan de santé de parc, audit Microsoft 365, migration de PC : des scripts PowerShell testés en réel, avec procédures et rapports clients en français. Bilan express gratuit.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://www.pactio-it.fr/"><meta property="og:image" content="https://www.pactio-it.fr/img/og-pactio.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.pactio-it.fr/#org", "name": "Pactio", "url": "https://www.pactio-it.fr/", "logo": "https://www.pactio-it.fr/favicon.svg", "description": "Scripts PowerShell testés en réel pour les informaticiens qui interviennent en TPE et PME, avec rapports clients en français.", "founder": {"@type": "Person", "name": "Sébastien Mastain", "jobTitle": "Administrateur systèmes et réseaux", "url": "https://www.pactio-it.fr/a-propos.html", "worksFor": {"@type": "Organization", "name": "SérénIT38", "url": "https://www.serenit38.fr"}}, "email": "contact@serenit38.fr", "address": {"@type": "PostalAddress", "addressLocality": "Tullins", "postalCode": "38210", "addressCountry": "FR"}, "sameAs": ["https://pactiofr.gumroad.com", "https://www.tiktok.com/@pactio.fr", "https://www.serenit38.fr"]}, {"@type": "WebSite", "@id": "https://www.pactio-it.fr/#site", "url": "https://www.pactio-it.fr/", "name": "Pactio", "inLanguage": "fr-FR", "publisher": {"@id": "https://www.pactio-it.fr/#org"}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Outils Pactio", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "Bilan express", "description": "Script PowerShell gratuit : bilan de santé d'un PC Windows en 2 minutes, rapport client noté sur 100.", "url": "https://pactiofr.gumroad.com/l/bilan-express", "image": "https://www.pactio-it.fr/img/bilan-express.jpg", "brand": {"@type": "Brand", "name": "Pactio"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://pactiofr.gumroad.com/l/bilan-express"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Pack TPE", "description": "Bilan de santé de tout le parc (postes, réseau, Internet), option serveur et Active Directory, migration de PC. 3 scripts PowerShell et 4 procédures PDF.", "url": "https://pactiofr.gumroad.com/l/pack-tpe", "image": "https://www.pactio-it.fr/img/pack-tpe.jpg", "brand": {"@type": "Brand", "name": "Pactio"}, "offers": {"@type": "Offer", "price": "29", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://pactiofr.gumroad.com/l/pack-tpe"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Pack Scripts Microsoft 365 et Intune", "description": "Audit des licences Microsoft 365 chiffré en euros, audit de sécurité du tenant, inventaire Intune, Windows Update, Dell Command Update. 6 scripts PowerShell.", "url": "https://pactiofr.gumroad.com/l/pack-scripts-m365", "image": "https://www.pactio-it.fr/img/pack-m365.jpg", "brand": {"@type": "Brand", "name": "Pactio"}, "offers": {"@type": "Offer", "price": "29", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://pactiofr.gumroad.com/l/pack-scripts-m365"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "Kit Signature", "description": "Proposition commerciale, contrat de maintenance informatique et annexe RGPD, remplis à vos couleurs par un générateur.", "url": "https://pactiofr.gumroad.com/l/kit-signature", "image": "https://www.pactio-it.fr/img/og-pactio.jpg", "brand": {"@type": "Brand", "name": "Pactio"}, "offers": {"@type": "Offer", "price": "19", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://pactiofr.gumroad.com/l/kit-signature"}}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Les scripts Pactio modifient-ils les postes ou le tenant du client ?", "acceptedAnswer": {"@type": "Answer", "text": "Non pour les audits : le Bilan express, le bilan de santé du parc, l'audit des licences et l'audit de sécurité Microsoft 365 sont en lecture seule. Les scripts qui corrigent (Windows Update, Dell Command Update, restauration de migration) ont un mode simulation et ne se lancent que si vous le demandez."}}, {"@type": "Question", "name": "Faut-il installer quelque chose ?", "acceptedAnswer": {"@type": "Answer", "text": "Les scripts du Pack TPE et le Bilan express tournent avec PowerShell 5.1, fourni par Windows 10 et 11, sans module à installer. Les scripts Microsoft 365 utilisent le module officiel Microsoft Graph PowerShell, installé par un script de préparation fourni."}}, {"@type": "Question", "name": "Peut-on mettre son propre logo sur les rapports ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les rapports des packs acceptent votre nom, votre logo et votre couleur. La version gratuite du Bilan express garde la présentation Pactio."}}, {"@type": "Question", "name": "Les scripts ont-ils vraiment été testés ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, chaque script a tourné en conditions réelles avant sa mise en vente : un tenant Microsoft 365 de plus de 1 300 comptes, un labo Windows Server 2022 avec domaine Active Directory et un PC Windows 11 joint, et de vraies migrations de PC."}}, {"@type": "Question", "name": "Puis-je utiliser les scripts chez tous mes clients ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La licence couvre une entreprise, avec des clients illimités. La revente et le partage des scripts sont interdits."}}, {"@type": "Question", "name": "Comment se passe l'achat ?", "acceptedAnswer": {"@type": "Answer", "text": "Par Gumroad, qui encaisse le paiement, gère la TVA et envoie le lien de téléchargement par mail immédiatement."}}]}</script>
-</head><body>
-<a class="skip" href="#main">Aller au contenu</a>
-<main id="main" class="home">
-<div style="background: #F4F6F1; color: #10201A; font-family: 'Manrope', system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: hidden;">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Pactio", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "SecurityApplication", "inLanguage": "fr", "description": "Logiciel Windows qui analyse le parc informatique d'une TPE ou PME (postes Windows, Active Directory, Microsoft 365), classe les failles par priorité, aide à les corriger et produit les rapports pour le dirigeant et le service informatique.", "url": "https://www.pactio-it.fr/", "offers": [{"@type": "Offer", "name": "Indépendant", "price": "290", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Cabinet", "price": "690", "priceCurrency": "EUR"}], "author": {"@type": "Person", "name": "Sébastien Mastain"}}, {"@type": "Person", "name": "Sébastien Mastain", "jobTitle": "Administrateur systèmes et réseaux", "url": "https://www.pactio-it.fr/a-propos.html", "worksFor": {"@type": "Organization", "name": "SérénIT38", "url": "https://serenit38.fr"}}]}</script>
+<style>
+@font-face{font-family:Sora;src:url(fonts/sora-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:Sora;src:url(fonts/sora-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--bg:#02050c;--bg2:#060d1c;--card:#0a1428;--line:rgba(120,180,255,.14);--ink:#eef4ff;--mut:#9fb1d4;--b:#1E6BFF;--c:#00E5FF;--g:linear-gradient(90deg,#1E6BFF,#00D9F5)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:inherit}
+.w{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(2,5,12,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:26px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;font-size:21px;text-decoration:none}
+.brand img{width:30px;filter:drop-shadow(0 0 8px rgba(0,200,255,.6))}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--mut)}
+nav .links a{text-decoration:none}nav .links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn.p{background:var(--g);border:0;color:#fff;box-shadow:0 8px 30px rgba(30,107,255,.45),0 0 0 1px rgba(255,255,255,.12) inset}
+nav .btn{padding:9px 16px;font-size:14px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:70px 0 40px}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto;height:900px;background:radial-gradient(ellipse 45% 50% at 70% 40%,rgba(10,110,255,.42),transparent 70%),radial-gradient(ellipse 30% 35% at 85% 70%,rgba(0,229,255,.2),transparent 70%);pointer-events:none}
+.hero .w{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(0,229,255,.35);border-radius:999px;padding:6px 14px;font-size:13px;color:#bff4ff;background:rgba(0,229,255,.06)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.hero h1{font-size:clamp(44px,6.4vw,82px);margin:22px 0 0}
+.hero p.lead{font-size:20px;color:var(--mut);max-width:560px;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;color:var(--mut);font-size:14px}
+.trust span:before{content:"✓ ";color:var(--c)}
+.hero .boite{width:100%;max-width:540px;justify-self:center;mix-blend-mode:lighten}
+/* sections */
+section{padding:90px 0;position:relative}
+.kick{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+h2{font-size:clamp(32px,4.2vw,50px);margin:12px 0 16px}
+.sub{color:var(--mut);max-width:640px;font-size:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.card .num{font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;font-size:15px;color:var(--c)}
+.card h3{font-size:26px;margin:10px 0 10px}
+.card p{color:var(--mut);margin:0;font-size:16px}
+.card ul{margin:14px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+/* showcase */
+.shot{border-radius:16px;overflow:hidden;border:1px solid rgba(120,180,255,.22);box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 80px rgba(30,107,255,.18)}
+.shot img{display:block;width:100%}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-top:70px}
+.split.r{grid-template-columns:1.1fr .9fr}.split.r .txt{order:2}
+.txt h3{font-size:32px;margin-bottom:14px}.txt p{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:#cfe0ff;background:rgba(255,255,255,.03)}
+/* perimeter */
+.peri{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.peri .card h3{font-size:21px}
+.peri li{margin:6px 0}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:40px}
+.step{border:1px solid var(--line);border-radius:14px;padding:16px 14px;background:rgba(255,255,255,.02)}
+.step b{display:block;font-family:Sora,Inter,system-ui,sans-serif;color:var(--c);font-size:14px}.step span{font-size:15px}
+/* price */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.price{border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--card)}
+.price.hl{border:1px solid rgba(0,229,255,.55);box-shadow:0 0 50px rgba(0,229,255,.15)}
+.price .amt{font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;font-size:46px;margin:10px 0 0}
+.price .amt small{font-size:16px;color:var(--mut);font-weight:500}
+.price ul{padding-left:18px;color:var(--mut);font-size:15px}
+.note{color:var(--mut);font-size:14px;margin-top:18px}
+/* testeurs */
+.test{border-radius:28px;padding:56px;background:radial-gradient(ellipse 60% 80% at 90% 10%,rgba(0,229,255,.22),transparent 60%),linear-gradient(135deg,#0b2259,#081631);border:1px solid rgba(0,229,255,.35);display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.test h2{margin-top:6px}.test ul{color:#d6e4ff;padding-left:18px}
+/* packs */
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.pack{border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(255,255,255,.02);display:flex;flex-direction:column}
+.pack .t{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.pack h3{font-size:20px;margin:8px 0}.pack p{color:var(--mut);font-size:14px;flex:1}
+.pack .pr{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;font-size:22px}
+.pack .pr a{font-family:Inter;font-size:14px;font-weight:600;color:#bff4ff;text-decoration:none}
+.free{margin-top:18px;border:1px dashed rgba(0,229,255,.4);border-radius:16px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--mut)}
+/* who */
+.who{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.who .av{width:88px;height:88px;border-radius:24px;background:var(--g);display:flex;align-items:center;justify-content:center;font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;font-size:30px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+@media(max-width:900px){.hero .w,.split,.split.r,.test,.peri{grid-template-columns:1fr}.split.r .txt{order:0}.three,.prices{grid-template-columns:1fr}.packs{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(2,1fr)}nav .links{display:none}.test{padding:32px}}
+@media(max-width:560px){.packs{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="w"><a class="brand" href="#"><img src="img/logo.svg" alt="">Pactio</a>
+<div class="links"><a href="#fonctions">Ce qu'il fait</a><a href="#perimetre">Périmètre</a><a href="#prix">Prix</a><a href="#packs">Packs de scripts</a><a href="#qui">Qui sommes-nous</a></div>
+<a class="btn p" href="#testeurs">Devenir testeur</a></div></nav>
 
-<header class="top"><div class="wrap nav"><a class="brand" href="index.html" aria-label="Pactio, accueil"><span class="mark" aria-hidden="true">P&gt;</span>Pactio</a>
-<nav aria-label="Navigation principale"><a href="index.html#outils">Packs</a><a href="index.html#tests">Testé en réel</a><a href="index.html#guides">Guides</a><a href="script-sur-mesure.html">Sur mesure</a><a href="a-propos.html">À propos</a><a class="cta" href="https://pactiofr.gumroad.com/l/bilan-express">Bilan gratuit</a></nav></div></header>
+<header class="hero"><div class="w">
+<div><span class="eyebrow"><i></i>Version de test · on cherche 10 testeurs</span>
+<h1>Analyser.<br>Corriger.<br><span class="grad">Prouver.</span></h1>
+<p class="lead">Pactio analyse en un clic le parc informatique d'une TPE ou d'une PME, classe les failles par priorité, et vous donne les rapports à poser sur le bureau du dirigeant.</p>
+<div class="cta"><a class="btn p" href="#testeurs">Devenir testeur →</a><a class="btn" href="#fonctions">Voir le logiciel</a></div>
+<div class="trust"><span>Lecture seule par défaut</span><span>Vos données restent sur votre PC</span><span>En français</span></div></div>
+<img class="boite" src="img/boite.webp" alt="La boîte du logiciel Pactio"></div></header>
 
-<section aria-labelledby="c-h1" style="max-width: 1240px; margin: 0 auto; padding: 36px 24px 110px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 26px;">
-<p style="margin: 0; display: inline-flex; align-self: flex-start; gap: 10px; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0A5C40; background: #DDEFE5; padding: 8px 14px; border-radius: 999px;"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #0E7A55;"></span>Scripts PowerShell testés en conditions réelles</p>
-<h1 class="h1x" id="c-h1" style="margin: 0; font-size: 70px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 800;">Le script tourne.<br>Le client <span style="color: #0E7A55;">signe.</span></h1>
-<div style="font-size: 26px; line-height: 1.5em; font-weight: 600; color: #3E4E47; display: flex; flex-wrap: wrap; gap: 0 10px; align-items: flex-end;">
-<span>Pactio prépare</span>
-<span style="display: inline-block; height: 1.5em; line-height: 1.5em; overflow: hidden; vertical-align: bottom; color: #0E7A55; font-weight: 800;">
-<span class="words" style="display: flex; flex-direction: column;">
-<span style="display: block; height: 1.5em; line-height: 1.5em;">vos audits.</span>
-<span style="display: block; height: 1.5em; line-height: 1.5em;">vos migrations.</span>
-<span style="display: block; height: 1.5em; line-height: 1.5em;">vos GPO.</span>
-<span style="display: block; height: 1.5em; line-height: 1.5em;">vos contrats.</span>
-<span style="display: block; height: 1.5em; line-height: 1.5em;">vos audits.</span>
-</span>
-</span>
-</div>
-<p style="margin: 0; font-size: 18px; color: #4A5A53; max-width: 540px;">Vous lancez un script en lecture seule. Votre client reçoit un rapport noté sur 100 qu'il comprend du premier coup d'œil. Écrit et éprouvé par un admin systèmes et réseaux, 27 ans de terrain.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px;">
-<a href="#bilan" style="background: #0E7A55; color: #FFFFFF; text-decoration: none; padding: 17px 26px; border-radius: 999px; font-weight: 700; font-size: 17px;">Essayer gratuitement →</a>
-<a href="#outils" style="color: #10201A; text-decoration: none; padding: 16px 25px; border-radius: 999px; font-weight: 700; border: 1.5px solid #10201A;">Voir les packs</a>
-</div>
-</div>
-
-<div class="hv" style="flex: 1 1 520px; min-width: 0; position: relative; height: 560px;">
-<div class="hv-photo" style="position: absolute; top: 0; right: 0; bottom: 70px; left: 60px; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(16,32,26,0.18);">
-<img class="pz" src="img/mains.webp" alt="Mains sur le clavier d'un ordinateur portable" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-</div>
-<div id="heroAnim">
-<div class="pop hv-term" style="animation-delay: .1s; position: absolute; left: 0; bottom: 0; width: 72%; background: #10201A; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(16,32,26,0.35);">
-<div style="display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #1A2E26;">
-<span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5F57;"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #FEBC2E;"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #28C840;"></span>
-<span style="margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8FB3A3;">PowerShell — Bilan express</span>
-</div>
-<div style="padding: 14px 18px 18px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.8; color: #CFE2D8;">
-<div class="ln" style="animation-delay: .4s; color: #5EE0A3;">===== Pactio · Bilan express v1.1 =====</div>
-<div class="ln" style="animation-delay: .8s;">&gt; Analyse de ce poste (PC-ACCUEIL)…</div>
-<div class="ln" style="animation-delay: 1.1s;">&gt; Wi-Fi… Connexion Internet…</div>
-<div class="ln" style="animation-delay: 1.4s;">&gt; Mesure du débit descendant…</div>
-<div class="ln" style="animation-delay: 1.8s; color: #5EE0A3;">Note globale : 91/100</div>
-<div class="ln" style="animation-delay: 2.1s;">Postes 88 · Sécurité 88 · Internet 100</div>
-<div class="ln" style="animation-delay: 2.4s; color: #FFC773;">Important 1 · Conseil 3 <span class="blink">▌</span></div>
-</div>
-</div>
-<div class="pop hv-score" style="animation-delay: 2.6s; position: absolute; right: -8px; top: 28px; width: 250px; background: #FFFFFF; border-radius: 18px; padding: 18px; box-shadow: 0 24px 60px rgba(16,32,26,0.22); display: flex; flex-direction: column; gap: 10px;">
-<div style="display: flex; align-items: center; gap: 14px;">
-<svg width="76" height="76" viewBox="0 0 120 120" aria-hidden="true">
-<circle cx="60" cy="60" r="52" fill="none" stroke="#E3ECE6" stroke-width="12"></circle>
-<circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="#0E7A55" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" style="animation-delay: 2.9s;"></circle>
-</svg>
-<div>
-<div style="font-size: 11px; color: #56655E; font-family: 'JetBrains Mono', monospace;">NOTE DU POSTE</div>
-<div style="font-size: 36px; font-weight: 800; line-height: 1; color: #0E7A55;"><span class="cnt" style="animation-delay: 2.9s;"></span><span style="font-size: 15px; color: #56655E;">/100</span></div>
-</div>
-</div>
-<div style="font-size: 13px; padding: 8px 11px; background: #FFF4E2; border-radius: 10px;"><b style="color: #9A4A06;">Important</b> · Compte du quotidien administrateur</div>
-</div>
-</div>
-</div>
-</section>
-
-<div aria-hidden="true" style="background: #10201A; overflow: hidden; padding: 18px 0;">
-<div class="mq" style="display: flex; width: max-content; gap: 40px; font-size: 18px; font-weight: 700; color: #FFFFFF; white-space: nowrap;">
-<span>Bilan de parc</span><span style="color: #5EE0A3;">✦</span><span>Audit Microsoft 365</span><span style="color: #5EE0A3;">✦</span><span>Licences payées pour rien</span><span style="color: #5EE0A3;">✦</span><span>GPO prêtes à l'emploi</span><span style="color: #5EE0A3;">✦</span><span>LAPS et BitLocker</span><span style="color: #5EE0A3;">✦</span><span>Migration de PC</span><span style="color: #5EE0A3;">✦</span><span>Contrat de maintenance</span><span style="color: #5EE0A3;">✦</span>
-<span>Bilan de parc</span><span style="color: #5EE0A3;">✦</span><span>Audit Microsoft 365</span><span style="color: #5EE0A3;">✦</span><span>Licences payées pour rien</span><span style="color: #5EE0A3;">✦</span><span>GPO prêtes à l'emploi</span><span style="color: #5EE0A3;">✦</span><span>LAPS et BitLocker</span><span style="color: #5EE0A3;">✦</span><span>Migration de PC</span><span style="color: #5EE0A3;">✦</span><span>Contrat de maintenance</span><span style="color: #5EE0A3;">✦</span>
-</div>
-</div>
-
-<section aria-labelledby="c-avap" style="max-width: 1240px; margin: 0 auto; padding: 110px 24px 90px; display: flex; flex-direction: column; gap: 40px;">
-<h2 class="h2x" id="c-avap" style="margin: 0; font-size: 50px; line-height: 1.05; letter-spacing: -0.04em; font-weight: 800; max-width: 820px;">Même boulot technique. Pas du tout le même rendez-vous client.</h2>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
-<div role="group" aria-label="Comparer" style="display: inline-flex; background: #E3E8E0; border-radius: 999px; padding: 5px; gap: 4px;">
-<button type="button" class="tg tg-sans" aria-pressed="true" data-mode="sans">Sans Pactio</button>
-<button type="button" class="tg tg-avec" aria-pressed="false" data-mode="avec">Avec Pactio</button>
-</div>
-<div style="display: flex; align-items: baseline; gap: 12px;">
-<span style="font-size: 15px; font-weight: 700; color: #56655E;">Temps passé</span>
-<span data-show="sans"><span class="pop" style="font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #9A4A06;">2 h</span></span>
-<span data-show="avec" hidden><span class="pop" style="font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #0E7A55;">2 min</span></span>
-</div>
-</div>
-<div style="position: relative; min-height: 470px; border-radius: 28px; background: #FFFFFF; border: 1.5px solid #DDE3DA; box-shadow: 0 30px 70px rgba(16,32,26,0.10); overflow: hidden;">
-
-<div data-show="sans">
-<div class="padc" style="padding: 34px 38px; display: flex; flex-direction: column; gap: 18px;">
-<div style="border: 1px solid #CED5CB; border-radius: 12px; overflow: hidden;">
-<div style="display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: #F0F2EE; border-bottom: 1px solid #CED5CB; font-size: 13px; color: #56655E;"><span style="width: 14px; height: 14px; border-radius: 3px; background: #1D6F42;"></span>export_parc_final_v3_OK.csv<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px;">12 colonnes · 0 explication</span></div>
-<div style="overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent); mask-image: linear-gradient(90deg, #000 78%, transparent);">
-<table style="border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #5B6A63;"><tr class="ln" style="animation-delay: 0.25s; background: #F0F2EE; font-weight: 600; color: #3E4E47;"><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">ComputerName</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">OS</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Build</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">DiskC_Free</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">DiskC_Pct</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">SMART</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">FW_Priv</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">AV_Sig</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">BitLocker</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">LastBoot</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Uptime_h</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Startup</td></tr><tr class="ln" style="animation-delay: 0.53s;"><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">PC-COMPTA</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Win11 Pro</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">26200.6899</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">18,2</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">81</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">OK</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">False</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">3</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Off</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">28/10/2026 07:41</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">121</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">7</td></tr><tr class="ln" style="animation-delay: 0.81s;"><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">PC-ACCUEIL</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Win11 Pro</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">26100.4946</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">64,9</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">37</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">OK</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">True</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">1</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">On</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">02/11/2026 08:03</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">9</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">4</td></tr><tr class="ln" style="animation-delay: 1.09s;"><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">PC-ATELIER</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Win10 Pro</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">19045.6456</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">7,4</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">93</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Warn</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">True</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">12</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Off</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">14/10/2026 18:22</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">452</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">11</td></tr><tr class="ln" style="animation-delay: 1.37s;"><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">PC-GERANT</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Win11 Pro</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">26200.6899</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">102,7</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">22</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">OK</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">True</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">2</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">On</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">01/11/2026 09:15</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">31</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">5</td></tr><tr class="ln" style="animation-delay: 1.65s;"><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">EventID</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Source</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Level</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Count</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">LastSeen</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td></tr><tr class="ln" style="animation-delay: 1.93s;"><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">41</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Kernel-Power</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Critical</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">3</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">29/10/2026</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td></tr><tr class="ln" style="animation-delay: 2.21s;"><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">7031</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Service Control Mgr</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Error</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">12</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">02/11/2026</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td></tr><tr class="ln" style="animation-delay: 2.49s;"><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">1001</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">WER</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">Info</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">27</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;">02/11/2026</td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td><td style="padding: 5px 8px; border-right: 1px solid #DCE1DA; border-bottom: 1px solid #DCE1DA; white-space: nowrap;"></td></tr></table>
-</div>
-</div>
-<div class="pop" style="animation-delay: 3s; align-self: flex-start; display: flex; align-items: center; gap: 12px; background: #FFF1DC; color: #8A4305; border-radius: 18px 18px 18px 4px; padding: 14px 20px; font-weight: 700; font-size: 17px;">Le client : « Euh… c'est grave, ça ? »</div>
-</div>
+<section id="fonctions"><div class="w">
+<div class="kick">Ce que fait Pactio</div><h2>Du premier clic au rapport signé.</h2>
+<p class="sub">Un vrai logiciel pour l'informaticien qui intervient chez ses clients. Pas une pile de scripts.</p>
+<div class="three">
+<div class="card"><div class="num">01</div><h3>Analyser</h3><p>Un seul bouton. Pactio fait tout ce qui est possible d'un coup, connexion Microsoft 365 demandée une seule fois.</p><ul><li>Postes, sauvegardes, comptes administrateurs</li><li>Box, Wi-Fi, ce qui est visible d'Internet</li><li>Microsoft 365, OneDrive, messagerie</li><li>Carte du réseau : qui est branché à quoi</li></ul></div>
+<div class="card"><div class="num">02</div><h3>Corriger</h3><p>Chaque faille a son risque, sa correction et un choix clair.</p><ul><li>Corriger, avec essai à blanc d'abord</li><li>Planifier : une date, un responsable</li><li>Laisser de côté : toujours avec une raison</li><li>Une faille critique ne reste jamais sans décision</li></ul></div>
+<div class="card"><div class="num">03</div><h3>Prouver</h3><p>Ce que vous avez vu et fait, écrit noir sur blanc, à votre en-tête.</p><ul><li>Un rapport pour la direction, en mots simples</li><li>Un rapport technique pour le service informatique</li><li>Le mail au client prêt à relire, avec la prochaine visite</li><li>Tout rangé dans le dossier du client</li></ul></div>
 </div>
 
-<div data-show="avec" hidden>
-<div class="padc" style="padding: 34px 38px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
-<div style="flex: 1 1 300px; min-width: 0; background: #10201A; border-radius: 16px; padding: 18px 20px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.8; color: #CFE2D8; display: flex; flex-direction: column; gap: 4px;">
-<div class="ln" style="animation-delay: .2s; color: #FFFFFF;">PS&gt; .\Bilan-Parc.ps1 -Client "Boulangerie Martin"</div>
-<div class="ln" style="animation-delay: .6s;">Analyse de 4 postes…</div>
-<div style="height: 8px; background: #22382F; border-radius: 6px; overflow: hidden; margin: 6px 0;"><div class="bar" style="height: 8px; background: #5EE0A3; border-radius: 6px;"></div></div>
-<div class="ln" style="animation-delay: 2.1s; color: #5EE0A3;">✓ Rapport généré : Bilan_Boulangerie-Martin.html</div>
-</div>
-<div class="pop" style="animation-delay: 2.3s; flex: 1.4 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
-<div><div style="font-size: 13px; color: #56655E;">Bilan du parc · 4 postes</div><div style="font-size: 24px; font-weight: 800;">Boulangerie Martin</div></div>
-<div style="font-size: 54px; font-weight: 800; line-height: 1; color: #0E7A55;"><span class="cm"></span><span style="font-size: 18px; color: #56655E;">/100</span></div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; font-size: 12px; text-align: center; font-weight: 700;">
-<div class="pop" style="animation-delay: 2.6s; background: #E3F4EA; color: #0A5C40; border-radius: 12px; padding: 10px 4px;">GÉRANT<br><span style="font-size: 20px;">96</span></div>
-<div class="pop" style="animation-delay: 2.75s; background: #E3F4EA; color: #0A5C40; border-radius: 12px; padding: 10px 4px;">ACCUEIL<br><span style="font-size: 20px;">91</span></div>
-<div class="pop" style="animation-delay: 2.9s; background: #FFF1DC; color: #8A4305; border-radius: 12px; padding: 10px 4px;">COMPTA<br><span style="font-size: 20px;">74</span></div>
-<div class="pop" style="animation-delay: 3.05s; background: #FCE4E1; color: #9B1C12; border-radius: 12px; padding: 10px 4px;">ATELIER<br><span style="font-size: 20px;">52</span></div>
-</div>
-<div class="ln" style="animation-delay: 3.3s; font-size: 14px; padding: 11px 14px; background: #FCE4E1; border-radius: 10px;"><b style="color: #9B1C12;">Urgent</b> · Atelier : disque plein à 93 %, Windows 10 en fin de support</div>
-<div class="ln" style="animation-delay: 3.5s; font-size: 14px; padding: 11px 14px; background: #FFF4E2; border-radius: 10px;"><b style="color: #9A4A06;">Important</b> · Compta : pare-feu coupé, BitLocker désactivé</div>
-<div class="pop" style="animation-delay: 4s; align-self: flex-end; background: #E3F4EA; color: #0A5C40; border-radius: 18px 18px 4px 18px; padding: 14px 20px; font-weight: 700; font-size: 17px;">Le client : « D'accord, on commence par l'atelier. »</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<div class="split"><div class="txt"><div class="kick">Le tableau de bord</div><h3>Une note sur 100. Les failles par priorité.</h3><p>Ce qu'il faut traiter d'abord, combien ça fait gagner, combien de temps ça prend. L'état des lieux se lit en dix secondes.</p><div class="chips"><span>Critique</span><span>Important</span><span>À surveiller</span><span>Plan d'action</span></div></div>
+<div class="shot"><img src="img/tableau-de-bord.webp" alt="Tableau de bord Pactio" loading="lazy"></div></div>
 
-<section id="bilan" aria-labelledby="c-h-bilan" style="max-width: 1240px; margin: 0 auto; padding: 0 24px;">
-<div class="padx" style="background: #0E7A55; color: #FFFFFF; border-radius: 32px; padding: 72px 56px; display: flex; flex-direction: column; gap: 44px;">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
-<div style="max-width: 680px; display: flex; flex-direction: column; gap: 14px;">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: #BFF0D6;">ÉTAPE 1 · GRATUIT · OPEN SOURCE</p>
-<h2 class="h2x" id="c-h-bilan" style="margin: 0; font-size: 58px; line-height: 1; letter-spacing: -0.045em; font-weight: 800;">Le Bilan express. Jugez sur pièce.</h2>
-</div>
-<a href="https://pactiofr.gumroad.com/l/bilan-express" style="background: #FFFFFF; color: #0A3D2C; text-decoration: none; padding: 18px 28px; border-radius: 999px; font-weight: 800; font-size: 17px;">Télécharger le Bilan express</a>
-</div>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
-<li style="background: #0C6B4B; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 700; line-height: 1; color: #BFF0D6;">01</span><b style="font-size: 20px;">Téléchargez le ZIP</b><span style="font-size: 16px; color: #D7F2E4;">Rien à installer. Sur GitHub et la PowerShell Gallery.</span></li>
-<li style="background: #0C6B4B; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 700; line-height: 1; color: #BFF0D6;">02</span><b style="font-size: 20px;">Double-cliquez, cochez</b><span style="font-size: 16px; color: #D7F2E4;">Une fenêtre à cases à cocher, pas de console à déchiffrer.</span></li>
-<li style="background: #0C6B4B; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 700; line-height: 1; color: #BFF0D6;">03</span><b style="font-size: 20px;">Montrez le rapport</b><span style="font-size: 16px; color: #D7F2E4;">Une page claire, une note sur 100, des priorités.</span></li>
-</ol>
-</div>
-</section>
+<div class="split r"><div class="txt"><div class="kick">La carte du réseau</div><h3>Qui est branché à quoi.</h3><p>Box, postes, téléphones, répéteurs, imprimantes : Pactio relève le réseau et le dessine. Cliquez sur un appareil pour son détail.</p></div>
+<div class="shot"><img src="img/carte-reseau.webp" alt="Carte du réseau dans Pactio" loading="lazy"></div></div>
 
-<section aria-labelledby="c-h-vrai" style="max-width: 1240px; margin: 0 auto; padding: 110px 24px 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #0E7A55; font-weight: 700;">PAS UNE MAQUETTE</p>
-<h2 class="h2x" id="c-h-vrai" style="margin: 0; font-size: 50px; line-height: 1.05; letter-spacing: -0.04em; font-weight: 800;">Voici le vrai rapport.</h2>
-<p style="margin: 0; font-size: 18px; color: #4A5A53;">Sorti tel quel du Bilan express v1.1, lancé sur un vrai PC le 2 novembre 2026. C'est exactement ce que votre client recevra.</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 600;">
-<li style="display: flex; gap: 12px; align-items: flex-start;"><span style="color: #0E7A55; font-weight: 800;">✓</span>Une note globale, puis Postes, Sécurité, Réseau, Internet</li>
-<li style="display: flex; gap: 12px; align-items: flex-start;"><span style="color: #0E7A55; font-weight: 800;">✓</span>Le débit réel de la connexion, la latence, le Wi-Fi</li>
-<li style="display: flex; gap: 12px; align-items: flex-start;"><span style="color: #0E7A55; font-weight: 800;">✓</span>Des recommandations classées, en français, sans jargon</li>
-<li style="display: flex; gap: 12px; align-items: flex-start;"><span style="color: #0E7A55; font-weight: 800;">✓</span>Une page HTML, à imprimer en PDF en un clic</li>
-</ul>
-</div>
-<div style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1.5px solid #DDE3DA; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px rgba(16,32,26,0.14);">
-<div style="display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #F0F2EE; border-bottom: 1px solid #DDE3DA;">
-<span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5F57;"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #FEBC2E;"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #28C840;"></span>
-<span style="margin-left: 10px; flex-grow: 1; background: #FFFFFF; border-radius: 8px; padding: 4px 12px; font-size: 12px; color: #56655E;">Rapport_Bilan_Sante.html</span>
-</div>
-<div style="height: 520px; overflow: hidden;">
-<img class="scrollrep" src="img/rapport.webp" alt="Rapport réel du Bilan express : note globale 91 sur 100, Postes 88, Sécurité 88, Internet 100, débit, ordinateurs analysés et recommandations classées" style="width: 100%; display: block;">
-</div>
-</div>
-</section>
+<div class="split"><div class="txt"><div class="kick">Les rapports</div><h3>Un clic, deux rapports.</h3><p>Le dirigeant comprend où il en est. Le service informatique sait quoi faire. Les deux sont à votre en-tête, avec votre logo, et le logo de votre client.</p></div>
+<div class="shot"><img src="img/rapports.webp" alt="Rapports Pactio" loading="lazy"></div></div>
 
-<section id="outils" aria-labelledby="c-h-outils" style="max-width: 1240px; margin: 0 auto; padding: 110px 24px 60px; display: flex; flex-direction: column; gap: 40px;">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 700px;">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #0E7A55; font-weight: 700;">ÉTAPE 2 · QUAND VOUS SIGNEZ</p>
-<h2 class="h2x" id="c-h-outils" style="margin: 0; font-size: 50px; line-height: 1.05; letter-spacing: -0.04em; font-weight: 800;">Le script, la procédure, le rapport. Prêts.</h2>
-</div>
-<p style="margin: 0; font-size: 15px; color: #4A5A53; max-width: 340px;">Achat unique. Pas d'abonnement, rien d'hébergé chez nous. Clients illimités.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
-<article class="card" style="background: #FFFFFF; border: 1.5px solid #DDE3DA; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-height: 340px;">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0E7A55; font-weight: 700;">TPE · ARTISANS</div><span style="width: 52px; height: 52px; border-radius: 14px; background: #E3F4EA; display: flex; align-items: center; justify-content: center;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E7A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></span></div>
-<h3 style="margin: 0; font-size: 25px; font-weight: 800;">Pack TPE</h3>
-<p style="margin: 0; font-size: 15px; color: #4A5A53; flex-grow: 1;">Bilan de tout le parc par clé USB, option serveur et AD, migration de PC, 4 procédures PDF.</p>
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #0A5C40; background: #EEF7F2; border-radius: 10px; padding: 10px 12px;">Pour vous si vos clients sont des artisans ou des TPE, de 2 à 20 postes.</p>
-<div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-size: 34px; font-weight: 800;">29 €</span><a href="https://pactiofr.gumroad.com/l/pack-tpe" style="font-weight: 800; text-decoration: none; padding: 10px 0;">Voir →</a></div>
-</article>
-<article class="card" style="background: #FFFFFF; border: 1.5px solid #DDE3DA; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-height: 340px;">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0E7A55; font-weight: 700;">PME · MICROSOFT 365</div><span style="width: 52px; height: 52px; border-radius: 14px; background: #E3F4EA; display: flex; align-items: center; justify-content: center;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E7A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-1 9.5H7z"></path></svg></span></div>
-<h3 style="margin: 0; font-size: 25px; font-weight: 800;">Pack M365 &amp; Intune</h3>
-<p style="margin: 0; font-size: 15px; color: #4A5A53; flex-grow: 1;">Licences payées pour rien, sécurité du tenant, inventaire Intune. 7 scripts, 7 procédures.</p>
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #0A5C40; background: #EEF7F2; border-radius: 10px; padding: 10px 12px;">Pour vous si vos clients paient des licences Microsoft 365.</p>
-<a href="https://github.com/sebastienmastain/bilan-365" style="font-size: 14px; font-weight: 700; color: #0E7A55;">Gratuit pour commencer : le Bilan 365, en lecture seule →</a>
-<div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-size: 34px; font-weight: 800;">29 €</span><a href="https://pactiofr.gumroad.com/l/pack-scripts-m365" style="font-weight: 800; text-decoration: none; padding: 10px 0;">Voir →</a></div>
-</article>
-<article class="card" style="background: #FFFFFF; border: 1.5px solid #DDE3DA; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-height: 340px;">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0E7A55; font-weight: 700;">DOMAINE AD · NOUVEAU</div><span style="width: 52px; height: 52px; border-radius: 14px; background: #E3F4EA; display: flex; align-items: center; justify-content: center;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E7A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"></rect><rect x="4" y="14" width="16" height="7" rx="1.5"></rect><path d="M8 6.5h.01M8 17.5h.01"></path></svg></span></div>
-<h3 style="margin: 0; font-size: 25px; font-weight: 800;">Pack GPO</h3>
-<p style="margin: 0; font-size: 15px; color: #4A5A53; flex-grow: 1;">Imprimantes et lecteurs déployés proprement, LAPS, BitLocker, admins locaux retirés. Simulation par défaut.</p>
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #0A5C40; background: #EEF7F2; border-radius: 10px; padding: 10px 12px;">Pour vous si vos clients ont un serveur et un domaine Windows.</p>
-<div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-size: 34px; font-weight: 800;">39 €</span><a href="https://pactiofr.gumroad.com/l/pack-gpo" style="font-weight: 800; text-decoration: none; padding: 10px 0;">Voir →</a></div>
-</article>
-<article class="card" style="background: #FFFFFF; border: 1.5px solid #DDE3DA; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-height: 340px;">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0E7A55; font-weight: 700;">POUR SIGNER</div><span style="width: 52px; height: 52px; border-radius: 14px; background: #E3F4EA; display: flex; align-items: center; justify-content: center;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E7A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 16l2-2 4 1"></path></svg></span></div>
-<h3 style="margin: 0; font-size: 25px; font-weight: 800;">Kit Signature</h3>
-<p style="margin: 0; font-size: 15px; color: #4A5A53; flex-grow: 1;">Proposition commerciale, contrat de maintenance, annexe RGPD, générateur à vos couleurs.</p>
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #0A5C40; background: #EEF7F2; border-radius: 10px; padding: 10px 12px;">Pour vous si vous devez signer votre premier contrat de maintenance.</p>
-<div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-size: 34px; font-weight: 800;">19 €</span><a href="https://pactiofr.gumroad.com/l/kit-signature" style="font-weight: 800; text-decoration: none; padding: 10px 0;">Voir →</a></div>
-</article>
-</div>
-</section>
+<div class="kick" style="margin-top:80px">La mission, étape par étape</div>
+<div class="steps"><div class="step"><b>1</b><span>Client</span></div><div class="step"><b>2</b><span>Préparer la visite</span></div><div class="step"><b>3</b><span>État des lieux</span></div><div class="step"><b>4</b><span>Corriger</span></div><div class="step"><b>5</b><span>Vie courante</span></div><div class="step"><b>6</b><span>Rapports</span></div><div class="step"><b>7</b><span>Clôture</span></div></div>
+</div></section>
 
-<section id="tests" aria-labelledby="c-h-tests" style="max-width: 1240px; margin: 0 auto; padding: 60px 24px 110px; display: flex; flex-direction: column; gap: 36px;">
-<h2 class="h2x" id="c-h-tests" style="margin: 0; font-size: 50px; line-height: 1.05; letter-spacing: -0.04em; font-weight: 800; max-width: 760px;">Testé sur de vrais parcs. Pas dans un tuto.</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;">
-<div style="border-top: 3px solid #0E7A55; padding-top: 18px;"><div style="font-size: 60px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #0E7A55;"><span class="ca"></span>+</div><div style="color: #3E4E47; margin-top: 8px; font-weight: 600;">comptes Microsoft 365 audités sur un vrai tenant d'entreprise</div></div>
-<div style="border-top: 3px solid #0E7A55; padding-top: 18px;"><div style="font-size: 60px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #0E7A55;">AD</div><div style="color: #3E4E47; margin-top: 8px; font-weight: 600;">Windows Server 2022 et domaine Active Directory, en labo complet</div></div>
-<div style="border-top: 3px solid #0E7A55; padding-top: 18px;"><div style="font-size: 60px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #0E7A55;">27 ans</div><div style="color: #3E4E47; margin-top: 8px; font-weight: 600;">de terrain derrière chaque procédure</div></div>
-</div>
-</section>
+<section id="perimetre" style="background:var(--bg2)"><div class="w">
+<div class="kick">Périmètre, sans détour</div><h2>Ce que Pactio analyse aujourd'hui.</h2>
+<div class="peri"><div class="card"><h3>Analysé en détail</h3><ul><li>Postes Windows 10 et 11</li><li>Active Directory et serveurs Windows</li><li>Microsoft 365 et Intune</li><li>Box Internet, exposition sur Internet, messagerie (SPF, DKIM, DMARC)</li><li>OneDrive et Google Drive</li></ul></div>
+<div class="card"><h3>Repéré, pas encore analysé</h3><ul><li>VMware, Proxmox</li><li>NAS (Synology, QNAP…)</li><li>Switchs et pare-feu</li></ul><p style="margin-top:12px">Ce sont les testeurs qui nous diront par quoi commencer.</p></div></div>
+</div></section>
 
-<section id="qui" aria-labelledby="c-h-qui" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 110px; display: flex; flex-wrap: wrap; gap: 20px;">
-<div style="flex: 2 1 560px; min-width: 0; background: #FFFFFF; border: 1.5px solid #DDE3DA; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px;">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0E7A55; font-weight: 700;">QUI EST DERRIÈRE</p>
-<h2 id="c-h-qui" style="margin: 0; font-size: 36px; line-height: 1.12; letter-spacing: -0.035em; font-weight: 800;">Un admin qui vend ce qu'il utilise lui-même.</h2>
-<p style="margin: 0; font-size: 17px; color: #4A5A53;">Sébastien Mastain, administrateur systèmes et réseaux depuis 27 ans, infogérant de TPE et PME en Isère avec SérénIT38. Chaque pack sort d'une vraie intervention : écrit, testé en labo et en entreprise, livré avec la procédure que j'aurais aimé trouver en me lançant.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px;">
-<a href="https://g.page/r/CY71vqANLK-BEBM" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #FFF6DE; color: #6B4A00; border-radius: 999px; padding: 9px 14px; font-size: 14px; font-weight: 800; text-decoration: none;">★ 5,0 · 10 avis Google (SérénIT38) ↗</a>
-<a href="https://github.com/sebastienmastain/bilan-express" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #EEF7F2; color: #0A5C40; border-radius: 999px; padding: 9px 14px; font-size: 14px; font-weight: 800; text-decoration: none;">Bilan express open source sur GitHub ↗</a>
-<span style="display: inline-flex; align-items: center; gap: 8px; background: #EEF7F2; color: #0A5C40; border-radius: 999px; padding: 9px 14px; font-size: 14px; font-weight: 800;">v1.1 sortie à la demande des lecteurs de r/Sysadmin_Fr</span>
+<section id="prix"><div class="w">
+<div class="kick">Prix prévus au lancement</div><h2>Une licence par intervenant. Clients illimités.</h2>
+<div class="prices">
+<div class="price"><div class="kick">Indépendant</div><div class="amt">290 €<small> TTC / an</small></div><ul><li>1 intervenant, 2 PC</li><li>Clients illimités</li><li>Mises à jour comprises</li></ul></div>
+<div class="price hl"><div class="kick">Cabinet</div><div class="amt">690 €<small> TTC / an</small></div><ul><li>3 intervenants</li><li>Clients illimités</li><li>Mises à jour comprises</li></ul></div>
+<div class="price"><div class="kick">Intervenant en plus</div><div class="amt">190 €<small> TTC / an</small></div><ul><li>Pour agrandir l'équipe</li><li>Mêmes droits</li></ul></div>
 </div>
-<a href="https://www.serenit38.fr/" target="_blank" rel="noopener" style="align-self: flex-start; font-weight: 800; text-decoration: none; border: 1.5px solid #0E7A55; border-radius: 999px; padding: 11px 18px;">Voir le site SérénIT38, infogérance en Isère ↗</a>
-</div>
-<div style="flex: 1 1 300px; min-width: 0; background: #10201A; color: #FFFFFF; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 14px; justify-content: space-between;">
-<div style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em;">Un script précis qui revient chez tous vos clients ?</div>
-<p style="margin: 0; font-size: 15px; color: #C9DDD3;">Audit, migration, déploiement : je peux l'écrire pour vous, testé et documenté.</p>
-<a href="script-sur-mesure.html" style="background: #5EE0A3; color: #10201A; text-decoration: none; padding: 15px 20px; border-radius: 999px; font-weight: 800; text-align: center;">Demander un script sur mesure</a>
-</div>
-</section>
+<p class="note">Les 50 premiers acheteurs paient 30 % de moins, et gardent ce prix trois ans. Les testeurs qui renvoient leur avis ont 50 % de moins sur leur première année.</p>
+</div></section>
 
-<section id="guides" aria-labelledby="c-h-guides" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 100px; display: flex; flex-wrap: wrap; gap: 56px;">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
-<h2 id="c-h-guides" style="margin: 0; font-size: 34px; letter-spacing: -0.035em; font-weight: 800;">Guides gratuits</h2>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #CDD5C9;">
-<a href="rapport-audit-informatique-tpe.html" style="display: flex; justify-content: space-between; gap: 14px; padding: 17px 0; border-bottom: 1px solid #CDD5C9; text-decoration: none; color: #10201A; font-weight: 600;"><span>Rapport d'audit informatique pour une TPE</span><span style="color: #0E7A55;">→</span></a>
-<a href="licences-microsoft-365-inutilisees.html" style="display: flex; justify-content: space-between; gap: 14px; padding: 17px 0; border-bottom: 1px solid #CDD5C9; text-decoration: none; color: #10201A; font-weight: 600;"><span>Licences Microsoft 365 payées pour rien : les 7 cas</span><span style="color: #0E7A55;">→</span></a>
-<a href="audit-securite-microsoft-365.html" style="display: flex; justify-content: space-between; gap: 14px; padding: 17px 0; border-bottom: 1px solid #CDD5C9; text-decoration: none; color: #10201A; font-weight: 600;"><span>Audit de sécurité Microsoft 365 pour une PME</span><span style="color: #0E7A55;">→</span></a>
-<a href="script-powershell-bilan-sante-pc.html" style="display: flex; justify-content: space-between; gap: 14px; padding: 17px 0; border-bottom: 1px solid #CDD5C9; text-decoration: none; color: #10201A; font-weight: 600;"><span>Bilan de santé d'un PC Windows avec PowerShell</span><span style="color: #0E7A55;">→</span></a>
-<a href="modele-contrat-maintenance-informatique.html" style="display: flex; justify-content: space-between; gap: 14px; padding: 17px 0; border-bottom: 1px solid #CDD5C9; text-decoration: none; color: #10201A; font-weight: 600;"><span>Contrat de maintenance : les clauses indispensables</span><span style="color: #0E7A55;">→</span></a>
-</div>
-</div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
-<h2 style="margin: 0; font-size: 34px; letter-spacing: -0.035em; font-weight: 800;">Questions</h2>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #CDD5C9;">
-<details style="border-bottom: 1px solid #CDD5C9; padding: 17px 0;"><summary style="display: flex; justify-content: space-between; gap: 14px; font-weight: 700;">Les scripts modifient-ils les postes ?<span class="plus" style="color: #0E7A55; font-size: 22px; line-height: 1;">+</span></summary><p style="margin: 10px 0 0; color: #4A5A53; font-size: 15px;">Non pour les audits, en lecture seule. Les scripts correctifs démarrent en simulation et n'agissent que sur votre demande.</p></details>
-<details style="border-bottom: 1px solid #CDD5C9; padding: 17px 0;"><summary style="display: flex; justify-content: space-between; gap: 14px; font-weight: 700;">Faut-il installer quelque chose ?<span class="plus" style="color: #0E7A55; font-size: 22px; line-height: 1;">+</span></summary><p style="margin: 10px 0 0; color: #4A5A53; font-size: 15px;">PowerShell 5.1 suffit pour le Bilan express et le Pack TPE. Microsoft Graph s'installe avec un script fourni pour M365.</p></details>
-<details style="border-bottom: 1px solid #CDD5C9; padding: 17px 0;"><summary style="display: flex; justify-content: space-between; gap: 14px; font-weight: 700;">Puis-je mettre mon logo ?<span class="plus" style="color: #0E7A55; font-size: 22px; line-height: 1;">+</span></summary><p style="margin: 10px 0 0; color: #4A5A53; font-size: 15px;">Oui dans les versions payantes : logo, nom et couleur sur les rapports.</p></details>
-<details style="border-bottom: 1px solid #CDD5C9; padding: 17px 0;"><summary style="display: flex; justify-content: space-between; gap: 14px; font-weight: 700;">Chez combien de clients ?<span class="plus" style="color: #0E7A55; font-size: 22px; line-height: 1;">+</span></summary><p style="margin: 10px 0 0; color: #4A5A53; font-size: 15px;">Autant que vous voulez. Revente et partage interdits.</p></details>
-<details style="border-bottom: 1px solid #CDD5C9; padding: 17px 0;"><summary style="display: flex; justify-content: space-between; gap: 14px; font-weight: 700;">Comment se passe l'achat ?<span class="plus" style="color: #0E7A55; font-size: 22px; line-height: 1;">+</span></summary><p style="margin: 10px 0 0; color: #4A5A53; font-size: 15px;">Sur Gumroad : paiement, TVA et lien de téléchargement par mail.</p></details>
-</div>
-</div>
-</section>
+<section id="testeurs"><div class="w"><div class="test">
+<div><div class="kick">Version de test</div><h2>Devenez l'un des 10 testeurs.</h2>
+<ul><li>Admin systèmes et réseaux, technicien indépendant, DSI de PME</li><li>20 minutes de test sur votre propre PC</li><li>Un formulaire à cases et votre avis franc</li><li><b>−50 % sur votre première année</b></li></ul></div>
+<div><p style="color:#d6e4ff">Écrivez-nous, on vous envoie le kit par un lien chiffré Keeper, à usage unique.</p>
+<a class="btn p" href="mailto:contact@serenit38.fr?subject=Testeur%20Pactio">Je veux tester Pactio →</a>
+<p class="note">contact@serenit38.fr</p></div></div></div></section>
 
-<section aria-labelledby="c-h-fin" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 60px;">
-<div class="padx" style="background: #10201A; color: #FFFFFF; border-radius: 32px; padding: 90px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px;">
-<h2 class="h2x" id="c-h-fin" style="margin: 0; font-size: 60px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; max-width: 880px;">Testez-le sur votre propre PC. <span style="color: #5EE0A3;">2 minutes, gratuit.</span></h2>
-<p style="margin: 0; font-size: 19px; color: #C9DDD3; max-width: 620px;">Lancez le Bilan express, ouvrez le rapport, et imaginez-le posé sur le bureau de votre prochain client.</p>
-<a class="pulse" href="https://pactiofr.gumroad.com/l/bilan-express" style="background: #5EE0A3; color: #10201A; text-decoration: none; padding: 19px 32px; border-radius: 999px; font-weight: 800; font-size: 18px;">Lancer le Bilan express gratuit</a>
+<section id="packs" style="background:var(--bg2)"><div class="w">
+<div class="kick">À côté du logiciel</div><h2>Les packs de scripts, à l'unité.</h2>
+<p class="sub">Achat unique, clients illimités. Scripts PowerShell testés en réel, avec leurs procédures.</p>
+<div class="packs">
+<div class="pack"><div class="t">TPE · artisans</div><h3>Pack TPE</h3><p>Bilan de tout le parc par clé USB, option serveur et AD, migration de PC, 4 procédures PDF.</p><div class="pr">29 €<a href="https://pactiofr.gumroad.com/l/pack-tpe">Voir →</a></div></div>
+<div class="pack"><div class="t">PME · Microsoft 365</div><h3>Pack M365 &amp; Intune</h3><p>Licences payées pour rien, sécurité du tenant, inventaire Intune. 7 scripts, 7 procédures.</p><div class="pr">29 €<a href="https://pactiofr.gumroad.com/l/pack-scripts-m365">Voir →</a></div></div>
+<div class="pack"><div class="t">Domaine AD</div><h3>Pack GPO</h3><p>Imprimantes et lecteurs déployés proprement, LAPS, BitLocker, admins locaux retirés. Simulation par défaut.</p><div class="pr">39 €<a href="https://pactiofr.gumroad.com/l/pack-gpo">Voir →</a></div></div>
+<div class="pack"><div class="t">Pour signer</div><h3>Kit Signature</h3><p>Proposition commerciale, contrat de maintenance, annexe RGPD, générateur à vos couleurs.</p><div class="pr">19 €<a href="https://pactiofr.gumroad.com/l/kit-signature">Voir →</a></div></div>
 </div>
-</section>
+<div class="free"><span><b style="color:#fff">Gratuit et open source :</b> le Bilan express (un PC) et le Bilan 365 (un tenant), en lecture seule.</span><span><a class="btn" href="https://github.com/sebastienmastain/bilan-express">Bilan express</a> <a class="btn" href="https://github.com/sebastienmastain/bilan-365">Bilan 365</a></span></div>
+</div></section>
 
+<section id="qui"><div class="w"><div class="who"><div class="av" style="background:none"><img src="img/logo.svg" alt="Logo Pactio" style="width:80px;height:auto"></div>
+<div><div class="kick">Qui est derrière</div><h3 style="font-size:28px;margin:8px 0">Un admin qui vend ce qu'il utilise lui-même.</h3>
+<p class="sub" style="max-width:780px">Sébastien Mastain, administrateur systèmes et réseaux depuis 27 ans, infogérant de TPE et PME en Isère avec SérénIT38. Pactio est né sur le terrain, testé en labo complet (Active Directory, hybride, Microsoft 365) et sur de vrais réseaux.</p>
+<div class="chips"><span>★ 5,0 · avis Google SérénIT38</span><span>Bilan express open source sur GitHub</span><span>r/Sysadmin_Fr</span></div></div></div></div></section>
 
-</div>
-</main>
-<footer><div class="wrap"><div class="f">
-<div><b>Pactio</b><p>Des scripts PowerShell testés en réel pour les informaticiens qui interviennent en TPE et PME. Créé par Sébastien Mastain, administrateur systèmes et réseaux depuis 27 ans, fondateur de <a style="display:inline" href="https://www.serenit38.fr" target="_blank" rel="noopener">SérénIT38</a>, infogérance et maintenance informatique des TPE et PME en Isère (<a style="display:inline" href="https://g.page/r/CY71vqANLK-BEBM" target="_blank" rel="noopener">★ 5,0 sur Google</a>).</p></div>
-<div><b>Outils</b><a href="https://pactiofr.gumroad.com/l/bilan-express">Bilan express gratuit</a><a href="https://github.com/sebastienmastain/bilan-365">Bilan 365 gratuit</a><a href="https://pactiofr.gumroad.com/l/pack-tpe">Pack TPE</a><a href="https://pactiofr.gumroad.com/l/pack-scripts-m365">Pack Microsoft 365</a><a href="https://pactiofr.gumroad.com/l/pack-gpo">Pack GPO</a><a href="https://pactiofr.gumroad.com/l/kit-signature">Kit Signature</a></div>
-<div><b>Pactio</b><a href="index.html#guides">Guides</a><a href="script-sur-mesure.html">Script sur mesure</a><a href="a-propos.html">À propos</a><a href="mentions-legales.html">Mentions légales</a></div>
-</div><p class="legal">© 2026 Sébastien Mastain – Tous droits réservés. Pactio est un nom commercial de Sébastien Mastain EI, Tullins (38). Ventes et paiements assurés par Gumroad. Photo d'accueil : Glenn Carstens-Peters / Unsplash.</p></div></footer>
-<script>(function(){
-var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function replay(el){var n=el.cloneNode(true);el.parentNode.replaceChild(n,el);return n;}
-var h=document.getElementById('heroAnim');
-if(h&&!rm){setInterval(function(){h=replay(h);},10000);}
-var mode='sans',touched=false;
-function set(m){mode=m;document.querySelectorAll('.tg').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false');});
-document.querySelectorAll('[data-show]').forEach(function(el){var on=el.dataset.show===m;if(on){el.hidden=false;if(!rm)replay(el);}else{el.hidden=true;}});}
-document.querySelectorAll('.tg').forEach(function(b){b.addEventListener('click',function(){touched=true;set(b.dataset.mode);});});
-setInterval(function(){if(!touched)set(mode==='sans'?'avec':'sans');},6500);
-})();</script>
+<footer><div class="w" style="display:block;margin-bottom:18px;line-height:1.9">Guides : <a href="script-powershell-bilan-sante-pc.html">Bilan de santé d'un PC</a> · <a href="rapport-audit-informatique-tpe.html">Rapport d'audit TPE</a> · <a href="audit-securite-microsoft-365.html">Audit sécurité Microsoft 365</a> · <a href="licences-microsoft-365-inutilisees.html">Licences 365 inutilisées</a> · <a href="modele-contrat-maintenance-informatique.html">Contrat de maintenance</a> · <a href="script-sur-mesure.html">Script sur mesure</a></div><div class="w"><span>© 2026 Sébastien Mastain – Tous droits réservés · Pactio · Vente réservée à l'Union européenne et à la Suisse</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="a-propos.html">À propos</a> · <a href="https://serenit38.fr">SérénIT38</a> · contact@serenit38.fr</span></div></footer>
 </body></html>
