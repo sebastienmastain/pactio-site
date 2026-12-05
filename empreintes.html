@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pactio — Empreintes des versions</title>
+<style>
+
+:root{--bleu:#1E6BFF;--cyan:#00C6E6;--nuit:#0b1e44;--gris:#5b6b88;--fond:#f5f8fd;--trait:#dde5f1;--ok:#0f9d63;--att:#c77700;--rouge:#c62828}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--nuit);background:#fff;font-size:15px;line-height:1.6}
+a{color:var(--bleu)}
+.haut{background:linear-gradient(135deg,#050b18,#0b1e44 55%,#123a8a);color:#fff;padding:34px max(20px,calc(50% - 470px)) 26px}
+.marque{display:flex;align-items:center;gap:14px}.marque b{font-family:"Segoe UI",Arial,sans-serif;font-size:30px;letter-spacing:-.5px}
+.haut h1{font-family:"Segoe UI",Arial,sans-serif;font-size:34px;margin:18px 0 6px;letter-spacing:-.6px}
+.haut p{margin:0;color:#b9c9e8;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips span{border:1px solid rgba(0,229,255,.45);border-radius:20px;padding:3px 12px;font-size:13px;color:#cfefff}
+.barre{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);border-bottom:1px solid var(--trait);padding:12px max(20px,calc(50% - 470px));box-shadow:0 4px 14px rgba(11,30,68,.06)}
+.barre input{width:100%;font:inherit;font-size:17px;padding:12px 16px 12px 44px;border:2px solid var(--trait);border-radius:12px;outline:none;background:#fff none 14px 50% no-repeat}
+.barre input:focus{border-color:var(--bleu)}
+.aide{font-size:13px;color:var(--gris);margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.aide button{font:inherit;font-size:12.5px;border:1px solid var(--trait);background:var(--fond);border-radius:14px;padding:2px 10px;cursor:pointer;color:var(--nuit)}
+.aide button:hover{border-color:var(--bleu)}
+#resultats{margin-top:10px;max-height:46vh;overflow:auto}
+.res{display:block;text-decoration:none;color:inherit;border:1px solid var(--trait);border-radius:10px;padding:8px 12px;margin:6px 0;background:#fff}
+.res:hover{border-color:var(--bleu);background:var(--fond)}.res b{font-family:"Segoe UI",Arial,sans-serif;font-size:14px}.res small{display:block;color:var(--gris);font-size:13px}
+mark{background:#fff1a8;color:inherit;border-radius:3px;padding:0 1px}
+main{max-width:940px;margin:0 auto;padding:10px 20px 40px}
+.som{columns:2;column-gap:28px;background:var(--fond);border:1px solid var(--trait);border-radius:14px;padding:16px 22px;margin:22px 0}
+.som a{display:block;text-decoration:none;padding:3px 0;break-inside:avoid}.som a:hover{text-decoration:underline}
+section{border-top:1px solid var(--trait);padding:6px 0 10px;scroll-margin-top:150px}
+section.flash{animation:fl 1.6s}@keyframes fl{0%{background:#fff7c2}100%{background:transparent}}
+h2{font-family:"Segoe UI",Arial,sans-serif;font-size:23px;margin:22px 0 8px;letter-spacing:-.3px}h2 .n{color:var(--bleu);margin-right:8px}
+h3{font-family:"Segoe UI",Arial,sans-serif;font-size:16.5px;margin:18px 0 6px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid var(--trait);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--fond);font-family:"Segoe UI",Arial,sans-serif;font-size:13px}
+.tab{overflow-x:auto}
+code{background:#eef3fb;border-radius:5px;padding:1px 5px;font-size:13px;word-break:break-word}
+.encart{border-radius:12px;padding:12px 16px;margin:12px 0;border:1px solid}
+.encart.ok{background:#ecfaf3;border-color:#a8e3c8}.encart.att{background:#fff6e5;border-color:#f3cf8a}.encart.info{background:#eef4ff;border-color:#bcd2ff}
+.tag{display:inline-block;font-size:12px;border-radius:10px;padding:0 8px;font-weight:500}.tag.l{background:#e3f6ec;color:var(--ok)}.tag.m{background:#fff0d9;color:var(--att)}
+.index{columns:3;column-gap:22px;font-size:14px}.index a{display:block;text-decoration:none;break-inside:avoid;padding:1px 0}.index a:hover{text-decoration:underline}
+.lettre{font-family:"Segoe UI",Arial,sans-serif;color:var(--bleu);margin-top:8px;break-after:avoid}
+.pied{text-align:center;color:#8a97ad;font-size:12.5px;padding:24px 0 40px}
+.vide{color:var(--gris);font-size:14px;padding:6px 2px}
+@media (max-width:700px){.som,.index{columns:1}.haut h1{font-size:27px}}
+@media print{.barre{display:none}section{break-inside:auto}.haut{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.mono{font-family:Consolas,"Courier New",monospace;font-size:12.5px;word-break:break-all}
+pre{background:#eef3fb;border-radius:8px;padding:10px 14px;font-size:13.5px;overflow-x:auto}
+</style></head><body>
+
+<header class="haut">
+ <div class="marque"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 113" width="46" height="52"><defs><linearGradient id="ng2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ab8ff"/><stop offset=".45" stop-color="#1E6BFF"/><stop offset="1" stop-color="#00F0FF"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset=".5" stop-color="#2f86ff"/><stop offset="1" stop-color="#00E0FF"/></linearGradient><linearGradient id="ch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#b9c3d3"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".7" stop-color="#8c97ab"/><stop offset="1" stop-color="#eef2f8"/></linearGradient><radialGradient id="inner" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#0d2a5c"/><stop offset="1" stop-color="#040a18"/></radialGradient></defs><path d="M50 4 L92 19 V52 C92 80 74 99 50 109 C26 99 8 80 8 52 V19 Z" fill="url(#ch)" stroke="url(#ng2)" stroke-width="4"/><path d="M50 14 L83 26 V52 C83 74 69 90 50 98 C31 90 17 74 17 52 V26 Z" fill="url(#inner)"/><path d="M37 84 V34 H54 C64 34 71 41 71 50 C71 59 64 66 54 66 H37" fill="none" stroke="url(#pg)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 50 L52 55 L61 45" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pactio</b></div>
+ <h1>Empreintes des versions</h1>
+ <p>Pour vérifier que le fichier Pactio.exe que vous avez reçu est bien celui que nous avons publié.</p>
+</header>
+
+<main>
+<section>
+<h2>À quoi sert une empreinte</h2>
+<p>Une empreinte (en anglais « hash », ici calculée avec la méthode SHA-256) est une suite de 64 chiffres et lettres calculée à partir du contenu d'un fichier. Si un seul octet du fichier change, l'empreinte change complètement. Deux fichiers qui ont la même empreinte sont identiques.</p>
+<p>Pactio.exe n'est pas encore signé numériquement : Windows ne peut pas vous dire de qui il vient. L'empreinte publiée sur cette page le dit à sa place. <b>Une empreinte reçue dans le même envoi que le fichier ne prouve rien : seule celle de cette page compte.</b></p>
+</section>
+
+<section>
+<h2>Comment la vérifier sous Windows</h2>
+<p>Ouvrez PowerShell, allez dans le dossier où vous avez décompressé le kit, puis tapez une seule commande (adaptez le chemin si besoin) :</p>
+<pre>Get-FileHash .\Pactio\Pactio.exe -Algorithm SHA256</pre>
+<p>Pour le fichier zip, avant de le décompresser :</p>
+<pre>Get-FileHash .\Pactio_Test.zip -Algorithm SHA256</pre>
+<p>Comparez la ligne « Hash » obtenue avec la colonne « Empreinte SHA-256 » du tableau ci-dessous, pour la même version et le même fichier. Les majuscules et les minuscules ne comptent pas. <b>Si un seul caractère diffère, ne lancez pas le fichier</b> et écrivez-nous.</p>
+</section>
+
+<section>
+<h2>Les versions publiées</h2>
+<div class="tab"><table>
+<tr><th>Version</th><th>Fichier</th><th>Date</th><th>Empreinte SHA-256</th></tr>
+<tr><td>0.1.0</td><td><code>Pactio_Test.zip</code> (kit du 03/12/2026), 55 545 102 octets</td><td>03/12/2026</td><td class="mono">F33E216F08D73B1F6DD4FFA85782BD11AEC81B7E362E6CAE1300C3A08678DD5A</td></tr>
+<tr><td>0.1.0</td><td><code>Pactio\Pactio.exe</code>, 119 940 668 octets</td><td>01/12/2026</td><td class="mono">FC6DB0BC320C0DD5A47882580E23AFE1D9BBC73189E0774EBEB333AD816B3D87</td></tr>
+<tr><td>0.1.1</td><td><code>Pactio_Test.zip</code> (kit du 05/12/2026), 56 177 077 octets</td><td>05/12/2026</td><td class="mono">1285C917F5F24549C795A8E39FAC1167181BB568EE5C9015F51A44E7E3499305</td></tr>
+<tr><td>0.1.1</td><td><code>Pactio\Pactio.exe</code>, 121 169 468 octets</td><td>05/12/2026</td><td class="mono">A25ABA4B90F2145BDC9A38C2DDC652B17A06E70A726C7A2D55969C86B728155B</td></tr>
+<tr><td>0.1.1</td><td><code>Autorisation_audit_test_Pactio.pdf</code> (dans le zip), 43 995 octets</td><td>05/12/2026</td><td class="mono">4621D3FE2B7C50D9E751F1D89D20D16FA2649E02EA96C881B04BB702B6E77FDC</td></tr>
+</table></div>
+<p>Les empreintes des autres documents du kit (dossier technique, guide, formulaire) ne sont pas publiées sur cette page.</p>
+</section>
+<div class="pied">© 2026 Sébastien Mastain · Pactio · Empreintes des versions</div>
+</main>
+</body></html>
