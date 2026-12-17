@@ -95,6 +95,147 @@ footer .w{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
 <div class="links"><a href="#fonctions">Ce qu'il fait</a><a href="#perimetre">Périmètre</a><a href="#prix">Prix</a><a href="#packs">Packs de scripts</a><a href="#qui">Qui sommes-nous</a></div>
 <a class="btn p" href="#testeurs">Devenir testeur</a></div></nav>
 
+<!-- Compte à rebours jusqu'au 18/01/2027 : une carte à gratter par semaine (validé par Seb le 17/12/2026). À retirer ou alléger après le lancement. -->
+<style>
+#bientot{position:relative;overflow:hidden;text-align:center;padding:64px 0 56px;border-bottom:1px solid var(--line)}
+#bientot:before{content:"";position:absolute;inset:-20%;pointer-events:none;
+  background:radial-gradient(40% 35% at 50% 45%,rgba(30,107,255,.26),transparent 70%),radial-gradient(25% 25% at 62% 60%,rgba(0,229,255,.16),transparent 70%);
+  animation:pt-breathe 8s ease-in-out infinite}
+@keyframes pt-breathe{50%{transform:scale(1.08);opacity:.8}}
+#bientot .w{position:relative}
+.pt-kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(10,20,40,.6)}
+.pt-kick i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);animation:pt-blink 1.6s infinite}
+@keyframes pt-blink{50%{opacity:.25}}
+#bientot h2{font-weight:700;font-size:clamp(32px,6.4vw,70px);line-height:1.04;margin:22px auto 10px;max-width:960px;text-wrap:balance}
+.pt-sub{color:var(--mut);font-size:clamp(16px,2.2vw,19px);max-width:600px;margin:0 auto;line-height:1.55}
+.pt-count{display:flex;justify-content:center;gap:clamp(8px,2vw,18px);margin:34px 0 8px;flex-wrap:wrap}
+.pt-cell{min-width:clamp(70px,16vw,128px);padding:16px 8px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(14,28,56,.9),rgba(6,13,28,.9));border:1px solid var(--line);box-shadow:0 20px 60px -20px rgba(30,107,255,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.pt-num{font-family:Sora,sans-serif;font-weight:700;font-size:clamp(34px,7vw,64px);line-height:1;font-variant-numeric:tabular-nums;display:block}
+.pt-num.tick{animation:pt-tick .45s ease}
+@keyframes pt-tick{0%{transform:translateY(-8px);opacity:.2;filter:blur(3px)}100%{transform:none;opacity:1;filter:none}}
+.pt-lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:8px;display:block}
+.pt-date{font-family:Sora,sans-serif;color:var(--mut);font-size:14px;letter-spacing:.3em;margin-top:14px}
+.pt-arena{margin:40px auto 0;display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;max-width:1080px}
+.pt-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media(max-width:900px){.pt-arena{grid-template-columns:1fr}.pt-side{order:2}.pt-side.r{order:3}.pt-zone{order:1}}
+.pt-zone{display:grid;justify-items:center;gap:12px}
+.pt-scratch{width:min(300px,78vw);aspect-ratio:3/4;position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#101d3a,#050b18);box-shadow:0 0 0 1px var(--line),0 40px 90px -30px rgba(0,229,255,.55)}
+.pt-scratch.idle{animation:pt-float 5s ease-in-out infinite}
+@keyframes pt-float{50%{translate:0 -10px}}
+.pt-under{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;padding:26px;text-align:center}
+.pt-under .n{font-size:13px;color:var(--c);letter-spacing:.2em}
+.pt-under h3{font-size:28px;margin:0;line-height:1.1}
+.pt-under p{margin:0;color:var(--mut);line-height:1.5;font-size:15px}
+.pt-under .logo{width:64px;height:72px}
+.pt-under b{font-family:Sora,sans-serif;font-size:40px}
+.pt-under small{color:var(--c);letter-spacing:.12em;font-size:12px}
+.pt-under .next{font-size:13px;color:var(--mut);margin-top:6px}
+.pt-under .next span{display:block;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:4px}
+#pt-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+#pt-cv.gone{opacity:0;pointer-events:none}
+.pt-scratch:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 48%,transparent 62%);transform:translateX(-120%);animation:pt-sweep 4s ease-in-out infinite}
+@keyframes pt-sweep{60%,100%{transform:translateX(120%)}}
+.pt-status{color:var(--mut);font-size:14px;max-width:320px;line-height:1.5}
+.pt-status b{color:var(--ink)}
+.pt-secret{text-align:left;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);min-width:0;animation:pt-land .9s cubic-bezier(.2,.8,.2,1) both}
+.pt-secret.fresh{border-color:rgba(0,229,255,.6);box-shadow:0 0 40px -10px rgba(0,229,255,.7)}
+@keyframes pt-land{0%{opacity:0;transform:scale(.6) translateY(-30px);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+.pt-secret .n{font-size:12px;color:var(--c);letter-spacing:.18em}
+.pt-secret h4{font-family:Sora,sans-serif;margin:6px 0;font-size:18px}
+.pt-secret p{margin:0;color:var(--mut);line-height:1.5;font-size:14px}
+.pt-ctas{margin-top:36px}
+.pt-mail{margin-top:14px;color:var(--mut);font-size:14px}
+.pt-mail code{color:var(--ink);user-select:all}
+.pt-founders{margin-top:22px;display:inline-block;font-size:14px;padding:10px 16px;border-radius:12px;border:1px dashed rgba(0,229,255,.4);background:rgba(0,229,255,.05)}
+#pt-fw{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+#bientot [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#bientot *,#bientot:before,#bientot *:after{animation:none!important;transition:none!important}}
+</style>
+<section id="bientot"><div class="w">
+<span class="pt-kick"><i></i>Bientôt · Pactio 1.0</span>
+<h2 id="pt-title">Quelque chose arrive<br>pour les <span class="grad">informaticiens de PME</span>.</h2>
+<p class="pt-sub">Analyser un parc, corriger ses failles, le prouver au client. Dans un seul logiciel, en français, sur votre PC.</p>
+<div class="pt-count" id="pt-count" aria-live="polite">
+<div class="pt-cell"><span class="pt-num" id="pt-d">--</span><span class="pt-lab">jours</span></div>
+<div class="pt-cell"><span class="pt-num" id="pt-h">--</span><span class="pt-lab">heures</span></div>
+<div class="pt-cell"><span class="pt-num" id="pt-m">--</span><span class="pt-lab">minutes</span></div>
+<div class="pt-cell"><span class="pt-num" id="pt-s">--</span><span class="pt-lab">secondes</span></div>
+</div>
+<div class="pt-date">18 · 01 · 2027</div>
+<div class="pt-arena">
+<div class="pt-side l" id="pt-left"></div>
+<div class="pt-zone"><div class="pt-scratch" id="pt-scratch"><div class="pt-under" id="pt-under"></div><canvas id="pt-cv" aria-label="Carte à gratter"></canvas></div><div class="pt-status" id="pt-status"></div></div>
+<div class="pt-side r" id="pt-right"></div>
+</div>
+<div class="pt-ctas"><a class="btn p" id="pt-cta" href="mailto:contact@serenit38.fr?subject=Pr%C3%A9venez-moi%20pour%20Pactio">Être prévenu le jour J</a></div>
+<p class="pt-mail">Ou écrivez « Prévenez-moi » à <code>contact@serenit38.fr</code></p>
+<div class="pt-founders">Offre fondateurs : les 50 premiers paient 30 % de moins, trois ans.</div>
+</div></section>
+<canvas id="pt-fw" aria-hidden="true"></canvas>
+<script>
+(function(){
+const el=id=>document.getElementById('pt-'+id), pad=n=>String(n).padStart(2,'0'), now=()=>Date.now();
+const at=(y,mo,d,h=9)=>Date.UTC(y,mo-1,d,h-1,0,0); // heure de Paris (hiver)
+const LAUNCH=at(2027,1,18);
+const S=[
+ {n:'01',open:at(2026,12,17,1),t:'Un seul bouton',p:"Postes, Active Directory, Microsoft 365, box et Wi-Fi : l'état des lieux du parc d'un client, d'un coup."},
+ {n:'02',open:at(2026,12,28),t:'Corriger sans casser',p:"Chaque faille a son risque et sa correction, avec un essai à blanc d'abord. Rien ne change sans votre accord."},
+ {n:'03',open:at(2027,1,4),t:'La carte du réseau',p:"Box, postes, imprimantes, répéteurs : Pactio dessine qui est branché à quoi. Un clic sur un appareil, son détail."},
+ {n:'04',open:at(2027,1,11),t:'Le rapport, signé',p:"Un rapport pour le dirigeant, un pour la technique, à votre en-tête et au logo du client."},
+ {n:'05',open:LAUNCH,t:'Pactio est là',p:"Le logiciel est disponible. Les 50 premiers paient 30 % de moins, pendant trois ans."}];
+let seen=0; try{seen=+localStorage.getItem('pactio_grattes')||0}catch(e){}
+const save=()=>{try{localStorage.setItem('pactio_grattes',seen)}catch(e){}};
+const last={}; let launched=false;
+function tickMain(){const t=Math.max(0,LAUNCH-now());
+ if(t===0){ if(!launched){launched=true;el('count').hidden=true;el('title').innerHTML='Pactio est <span class="grad">disponible</span>.';el('cta').textContent='Je veux Pactio';el('cta').href='#prix'} return}
+ const v={d:Math.floor(t/864e5),h:Math.floor(t/36e5)%24,m:Math.floor(t/6e4)%60,s:Math.floor(t/1e3)%60};
+ for(const k in v){const txt=k==='d'?String(v[k]):pad(v[k]); if(last[k]!==txt){const n=el(k);n.textContent=txt;n.classList.remove('tick');void n.offsetWidth;n.classList.add('tick');last[k]=txt}}}
+const fmt=ms=>new Date(ms).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Paris'});
+function left(ms){const t=Math.max(0,ms-now()),d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;return (d?d+' j ':'')+pad(h)+' h '+pad(m)+' min '+pad(s)+' s'}
+function place(fresh){el('left').innerHTML='';el('right').innerHTML='';
+ for(let i=0;i<Math.min(seen,S.length);i++){const s=S[i],d=document.createElement('div');d.className='pt-secret'+(i===fresh?' fresh':'');if(i!==fresh)d.style.animation='none';
+  d.innerHTML=`<span class="n">SECRET ${s.n}</span><h4>${s.t}</h4><p>${s.p}</p>`;(i%2===0?el('left'):el('right')).appendChild(d)}}
+const cv=el('cv'),ctx=cv.getContext('2d'); let down=false,done=false,moves=0,lp=null;
+const opened=()=>S.filter(s=>s.open<=now()).length;
+function foil(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.globalCompositeOperation='source-over';const g=ctx.createLinearGradient(0,0,r.width,r.height);
+ g.addColorStop(0,'#c9d6ea');g.addColorStop(.35,'#8fa3c4');g.addColorStop(.5,'#e8f0fb');g.addColorStop(.7,'#7f93b6');g.addColorStop(1,'#b9c8e0');ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+ for(let i=0;i<260;i++){ctx.fillStyle=`rgba(255,255,255,${Math.random()*.35})`;ctx.fillRect(Math.random()*r.width,Math.random()*r.height,1.5,1.5)}
+ ctx.fillStyle='rgba(10,20,40,.75)';ctx.textAlign='center';ctx.font='700 30px Sora, sans-serif';ctx.fillText('Pactio',r.width/2,r.height/2-18);
+ ctx.font='600 11px Inter, sans-serif';ctx.fillText('ANALYSER · CORRIGER · PROUVER',r.width/2,r.height/2+6);
+ ctx.font='600 14px Inter, sans-serif';ctx.fillStyle='rgba(10,20,40,.85)';ctx.fillText('☝ Grattez avec le doigt',r.width/2,r.height-34);
+ ctx.font='500 12px Inter, sans-serif';ctx.fillText(`Secret ${S[seen].n} sur 05`,r.width/2,30);ctx.globalCompositeOperation='destination-out'}
+function scr(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;ctx.strokeStyle=ctx.fillStyle='#000';ctx.lineWidth=46;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();
+ if(lp){ctx.moveTo(lp.x,lp.y);ctx.lineTo(x,y);ctx.stroke()}else{ctx.arc(x,y,23,0,6.283);ctx.fill()} lp={x,y}; if(++moves%12===0)check()}
+function check(){const d=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=96){t++;if(d[i]<40)c++} if(c/t>.5)finish()}
+function finish(){if(done)return;done=true;cv.classList.add('gone');const i=seen;seen++;save();setTimeout(()=>{place(i);render();if(seen===S.length)fw()},1300)}
+cv.addEventListener('pointerdown',e=>{if(done)return;down=true;lp=null;cv.setPointerCapture(e.pointerId);scr(e)});
+cv.addEventListener('pointermove',e=>{if(down&&!done)scr(e)});
+cv.addEventListener('pointerup',()=>{down=false;lp=null;if(!done)check()});
+cv.addEventListener('pointercancel',()=>{down=false;lp=null});
+const logo=`<svg class="logo" viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="pt-lg" x1="0" x2="1"><stop offset="0" stop-color="#1E6BFF"/><stop offset="1" stop-color="#00D9F5"/></linearGradient></defs><path d="M32 2 60 12v22c0 18-12 30-28 36C16 64 4 52 4 34V12z" fill="none" stroke="url(#pt-lg)" stroke-width="4"/><path d="M24 50V22h12a9 9 0 0 1 0 18H24" fill="none" stroke="#eef4ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function render(){if(seen>opened())seen=opened();const card=el('scratch'),av=opened();done=false;moves=0;
+ if(seen<av){const s=S[seen];el('under').innerHTML=`<span class="n">SECRET ${s.n}</span><h3>${s.t}</h3><p>${s.p}</p>`;card.classList.remove('idle');cv.classList.remove('gone');foil();
+  el('status').innerHTML='<b>Un nouveau secret vous attend.</b> Grattez la carte.'}
+ else{cv.classList.add('gone');card.classList.add('idle');const nx=S.find(s=>s.open>now());
+  el('under').innerHTML=`${logo}<b>Pactio</b><small>ANALYSER · CORRIGER · PROUVER</small>`+(nx?`<div class="next">Prochaine carte à gratter<span data-t="${nx.open}">${left(nx.open)}</span></div>`:'<div class="next">Tous les secrets sont dévoilés.</div>');
+  el('status').innerHTML=`<b>${seen} secret${seen>1?'s':''} sur 5</b>`+(nx?` · la prochaine carte se gratte ${fmt(nx.open)}. Revenez.`:'')}}
+function fw(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=el('fw'),x=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;
+ c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);const cols=['#00E5FF','#1E6BFF','#ffffff','#7CF7FF','#FFD166','#9b8cff'];let P=[],R=[],t0=performance.now(),lL=0;
+ const go=()=>R.push({x:W*(.1+Math.random()*.8),y:H,vy:-(H*.011+Math.random()*H*.005),ty:H*(.12+Math.random()*.4),col:cols[Math.random()*cols.length|0]});
+ const burst=r=>{const n=70+(Math.random()*40|0);for(let i=0;i<n;i++){const a=6.283*i/n,s=2+Math.random()*4.5;P.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,col:Math.random()<.7?r.col:cols[Math.random()*cols.length|0]})}};
+ (function f(t){const e=t-t0;x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  if(e<6500&&t-lL>280){go();if(Math.random()<.5)go();lL=t}
+  R=R.filter(r=>{r.y+=r.vy;x.fillStyle=r.col;x.fillRect(r.x-1.5,r.y,3,8);if(r.y<=r.ty){burst(r);return false}return true});
+  P=P.filter(p=>{p.vx*=.985;p.vy=p.vy*.985+.06;p.x+=p.vx;p.y+=p.vy;p.l-=.011;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.2,0,6.283);x.fill();x.globalAlpha=1;return p.l>0});
+  if(e<6500||R.length||P.length)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})(t0)}
+setInterval(()=>{tickMain();document.querySelectorAll('#bientot [data-t]').forEach(x=>x.textContent=left(+x.dataset.t));if(seen<opened()&&el('scratch').classList.contains('idle'))render()},1000);
+addEventListener('resize',()=>{if(!cv.classList.contains('gone'))foil()});
+tickMain();place(-1);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render();if(now()>=LAUNCH&&seen===S.length)setTimeout(fw,600)});
+})();
+</script>
+
 <header class="hero"><div class="w">
 <div><span class="eyebrow"><i></i>Version de test · on cherche 10 testeurs</span>
 <h1>Analyser.<br>Corriger.<br><span class="grad">Prouver.</span></h1>
