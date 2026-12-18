@@ -143,7 +143,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
 .pt-secret .n{font-size:12px;color:var(--c);letter-spacing:.18em}
 .pt-secret h4{font-family:Sora,sans-serif;margin:6px 0;font-size:18px}
 .pt-secret p{margin:0;color:var(--mut);line-height:1.5;font-size:14px}
-.pt-ctas{margin-top:36px}
+.pt-ctas{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .pt-mail{margin-top:14px;color:var(--mut);font-size:14px}
 .pt-mail code{color:var(--ink);user-select:all}
 .pt-founders{margin-top:22px;display:inline-block;font-size:14px;padding:10px 16px;border-radius:12px;border:1px dashed rgba(0,229,255,.4);background:rgba(0,229,255,.05)}
@@ -167,7 +167,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
 <div class="pt-zone"><div class="pt-scratch" id="pt-scratch"><div class="pt-under" id="pt-under"></div><canvas id="pt-cv" aria-label="Carte à gratter"></canvas></div><div class="pt-status" id="pt-status"></div></div>
 <div class="pt-side r" id="pt-right"></div>
 </div>
-<div class="pt-ctas"><a class="btn p" id="pt-cta" href="mailto:contact@serenit38.fr?subject=Pr%C3%A9venez-moi%20pour%20Pactio">Être prévenu le jour J</a></div>
+<div class="pt-ctas"><a class="btn p" id="pt-pre" href="https://pactiofr.gumroad.com/l/pactio-precommande">Je précommande — 5 places à −50 %</a> <a class="btn" id="pt-cta" href="mailto:contact@serenit38.fr?subject=Pr%C3%A9venez-moi%20pour%20Pactio">Être prévenu le jour J</a></div>
 <p class="pt-mail">Ou écrivez « Prévenez-moi » à <code>contact@serenit38.fr</code></p>
 <div class="pt-founders">Précommande : 5 licences à −50 % la 1re année. Ensuite, les 10 premières licences vendues : −30 % pendant trois ans.</div>
 </div></section>
@@ -187,7 +187,7 @@ let seen=0; try{seen=+localStorage.getItem('pactio_grattes')||0}catch(e){}
 const save=()=>{try{localStorage.setItem('pactio_grattes',seen)}catch(e){}};
 const last={}; let launched=false;
 function tickMain(){const t=Math.max(0,LAUNCH-now());
- if(t===0){ if(!launched){launched=true;el('count').hidden=true;el('title').innerHTML='Pactio est <span class="grad">disponible</span>.';el('cta').textContent='Je veux Pactio';el('cta').href='#prix'} return}
+ if(t===0){ if(!launched){launched=true;el('count').hidden=true;el('title').innerHTML='Pactio est <span class="grad">disponible</span>.';el('pre').hidden=true;el('cta').classList.add('p');el('cta').textContent='Je veux Pactio';el('cta').href='#prix'} return}
  const v={d:Math.floor(t/864e5),h:Math.floor(t/36e5)%24,m:Math.floor(t/6e4)%60,s:Math.floor(t/1e3)%60};
  for(const k in v){const txt=k==='d'?String(v[k]):pad(v[k]); if(last[k]!==txt){const n=el(k);n.textContent=txt;n.classList.remove('tick');void n.offsetWidth;n.classList.add('tick');last[k]=txt}}}
 const fmt=ms=>new Date(ms).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Paris'});
@@ -279,7 +279,7 @@ tickMain();place(-1);
 <div class="price hl"><div class="kick">Cabinet</div><div class="amt">690 €<small> TTC / an</small></div><ul><li>3 intervenants, 1 PC chacun</li><li>Clients illimités</li><li>Mises à jour comprises</li></ul></div>
 <div class="price"><div class="kick">Intervenant en plus</div><div class="amt">190 €<small> TTC / an</small></div><ul><li>Pour agrandir l'équipe</li><li>Mêmes droits</li></ul></div>
 </div>
-<p class="note">Précommande avant le 18 janvier : 5 licences, 50 % de moins la première année puis 30 % de moins les deux années suivantes (écrivez à <a href="mailto:contact@serenit38.fr">contact@serenit38.fr</a>). Ensuite, offre de lancement : les 10 premières licences vendues ont 30 % de moins pendant trois ans, avec le code LANCEMENT. Chaque licence compte : un client qui en achète 2 prend 2 places. Les testeurs qui renvoient leur avis ont 50 % de moins sur leur première année.</p>
+<p class="note">Précommande avant le 18 janvier : 5 licences, 50 % de moins la première année puis 30 % de moins les deux années suivantes (<a href="https://pactiofr.gumroad.com/l/pactio-precommande"><b>je précommande</b></a>, paiement à la commande, clé envoyée le 18 janvier, remboursé si pas de clé au 31 janvier). Ensuite, offre de lancement : les 10 premières licences vendues ont 30 % de moins pendant trois ans, avec le code LANCEMENT. Chaque licence compte : un client qui en achète 2 prend 2 places. Les testeurs qui renvoient leur avis ont 50 % de moins sur leur première année.</p>
 </div></section>
 
 <section id="testeurs"><div class="w"><div class="test">
