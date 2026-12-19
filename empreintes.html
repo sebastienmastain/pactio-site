@@ -57,7 +57,7 @@ pre{background:#eef3fb;border-radius:8px;padding:10px 14px;font-size:13.5px;over
 <section>
 <h2>À quoi sert une empreinte</h2>
 <p>Une empreinte (en anglais « hash », ici calculée avec la méthode SHA-256) est une suite de 64 chiffres et lettres calculée à partir du contenu d'un fichier. Si un seul octet du fichier change, l'empreinte change complètement. Deux fichiers qui ont la même empreinte sont identiques.</p>
-<p>Pactio.exe n'est pas encore signé numériquement : Windows ne peut pas vous dire de qui il vient. L'empreinte publiée sur cette page le dit à sa place. <b>Une empreinte reçue dans le même envoi que le fichier ne prouve rien : seule celle de cette page compte.</b></p>
+<p>Depuis la version 0.2.0, Pactio.exe est signé numériquement (éditeur SERENIT38, certificat Certum) : clic droit sur le fichier &gt; Propriétés &gt; Signatures numériques. Les versions 0.1.x ne l'étaient pas. L'empreinte publiée sur cette page prouve en plus que votre fichier est exactement celui que nous avons publié. <b>Une empreinte reçue dans le même envoi que le fichier ne prouve rien : seule celle de cette page compte.</b></p>
 </section>
 
 <section>
@@ -65,7 +65,8 @@ pre{background:#eef3fb;border-radius:8px;padding:10px 14px;font-size:13.5px;over
 <p>Ouvrez PowerShell, allez dans le dossier où vous avez décompressé le kit, puis tapez une seule commande (adaptez le chemin si besoin) :</p>
 <pre>Get-FileHash .\Pactio\Pactio.exe -Algorithm SHA256</pre>
 <p>Pour le fichier zip, avant de le décompresser :</p>
-<pre>Get-FileHash .\Pactio_Test.zip -Algorithm SHA256</pre>
+<pre>Get-FileHash .\Pactio_Beta_0.2.0.zip -Algorithm SHA256</pre>
+<p>(pour les versions 0.1.x, le zip s'appelait <code>Pactio_Test.zip</code>)</p>
 <p>Comparez la ligne « Hash » obtenue avec la colonne « Empreinte SHA-256 » du tableau ci-dessous, pour la même version et le même fichier. Les majuscules et les minuscules ne comptent pas. <b>Si un seul caractère diffère, ne lancez pas le fichier</b> et écrivez-nous.</p>
 </section>
 
@@ -80,6 +81,8 @@ pre{background:#eef3fb;border-radius:8px;padding:10px 14px;font-size:13.5px;over
 <tr><td>0.1.1</td><td><code>Autorisation_audit_test_Pactio.pdf</code> (dans le zip), 43 995 octets</td><td>05/12/2026</td><td class="mono">4621D3FE2B7C50D9E751F1D89D20D16FA2649E02EA96C881B04BB702B6E77FDC</td></tr>
 <tr><td>0.1.2</td><td><code>Pactio_Test.zip</code> (kit du 07/12/2026), 56 182 154 octets</td><td>07/12/2026</td><td class="mono">E953966A9849D9A1984A53CC305C7CC2EF4FA12D5C1CC6832FE5BC84F7483D0B</td></tr>
 <tr><td>0.1.2</td><td><code>Pactio\Pactio.exe</code>, 121 210 428 octets</td><td>07/12/2026</td><td class="mono">FE2A038973C469720AD2FA26808A7FE481AD535F9DA8E81881E115F1795D42C5</td></tr>
+<tr><td>0.2.0 beta</td><td><code>Pactio_Beta_0.2.0.zip</code> (kit des testeurs du 19/12/2026), 56 149 846 octets</td><td>19/12/2026</td><td class="mono">EA0C98B79B3BCB655A9857686B318AAA7D96DA31FC0C4D92CC2197187A41DE88</td></tr>
+<tr><td>0.2.0 beta</td><td><code>Pactio\Pactio.exe</code> (signé SERENIT38), 122 695 056 octets</td><td>19/12/2026</td><td class="mono">9493C1760EE6AC25529C52043879B42BF0E177341206FE0D50A4616FC7735EBE</td></tr>
 </table></div>
 <p>Les empreintes des autres documents du kit (dossier technique, guide, formulaire) ne sont pas publiées sur cette page.</p>
 </section>
